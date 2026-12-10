@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Stator Winding Distribution and Phase Pole Placement Design</title>
+<meta name="claude:search" content="A virtual lab on three-phase stator winding distribution and phase pole placement. Students read the theory, take tests and explore a rotating 3D stator with coloured coils, magnetic poles, winding factors and a winding table.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);--bg:#fff;--fg:#1d2430;--mut:#5d6878;--line:#dde3ea;--blue:#2c7fb8;--or:#f26a1b;--soft:#f3f6f9;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10161f;--fg:#e6ebf2;--mut:#9aa7b8;--line:#2a3442;--blue:#6bb8ea;--soft:#18212d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10161f;--fg:#e6ebf2;--mut:#9aa7b8;--line:#2a3442;--blue:#6bb8ea;--soft:#18212d;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+header{padding:14px 20px;border-bottom:8px solid var(--or);font-size:24px;font-weight:700;color:var(--blue)}
+.crumb{padding:14px 20px;color:var(--blue);font-size:18px}
+.wrap{display:flex;gap:24px;padding:0 20px 30px}
+nav{width:140px;flex:none;border-right:1px solid var(--line)}
+nav a{display:block;padding:10px 0;color:var(--blue);font-weight:600;text-decoration:none}
+nav a.on{color:var(--or)}
+main{flex:1;min-width:0}h1{color:var(--blue);font-weight:500;font-size:26px;text-align:right;border-bottom:1px solid var(--line);margin:0 0 16px;padding-bottom:12px}
+h3{color:var(--blue);margin:20px 0 4px}
+.f{background:var(--soft);padding:8px 14px;border-left:3px solid var(--or);margin:6px 0}
+#stage{height:480px;background:radial-gradient(circle at 50% 40%,#233a57,#080d15);border-radius:10px;touch-action:none;cursor:grab;position:relative;overflow:hidden}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;align-items:end}
+label{font-size:13px;color:var(--mut)}select,input,button,textarea{font:inherit;background:var(--soft);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button{cursor:pointer}.chk{display:flex;gap:5px;align-items:center}
+.res{display:flex;flex-wrap:wrap;gap:8px 28px;margin:10px 0}.res b{display:block;font-size:20px}.res span{font-size:13px;color:var(--mut)}
+.tw{overflow:auto;max-height:340px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+.a{color:#e5484d}.b{color:#c99400}.c{color:#2f80ed}
+@media(max-width:700px){.wrap{display:block}nav{width:auto;border:0;display:flex;overflow-x:auto;gap:16px}h1{text-align:left;font-size:21px}#stage{height:360px}}
+</style></head><body>
+<header>Virtual Lab</header>
+<div class="crumb">Electrical Engineering › Electrical Machines › Experiments</div>
+<div class="wrap"><nav id="nav"></nav><main>
+<h1>3D Stator Winding Distribution and Phase Pole Placement Design</h1>
+<section id="aim"><p>To study and design the distribution of a three-phase stator winding and the placement of its phases and poles using a 3D model.</p>
+<h3>Objectives</h3><ul><li>Relate slots (S), poles (P) and phases (m).</li><li>Place phase belts and pair coil sides.</li><li>Calculate pitch, distribution and winding factors.</li><li>Observe the rotating magnetic field.</li></ul></section>
+<section id="theory">
+<h3>Stator and winding</h3><p>The stator is the stationary part of the machine. Its laminated steel core reduces eddy-current loss, and insulated conductors sit in slots on the inner periphery. In a double-layer winding each slot holds two coil sides. A distributed winding spreads each phase over several slots per pole, which improves the MMF waveform.</p>
+<h3>Slots, poles and phases</h3><div class="f">Slots per pole per phase: q = S / (mP)<br>Electrical slot angle: β = 180° × P / S<br>Pole pitch: τ = S / P slots</div>
+<h3>Phase placement</h3><p>Phase belts span 60 electrical degrees and repeat as A+, C−, B+, A−, C+, B−. Each coil’s return side lies y slots away with opposite polarity.</p>
+<h3>Winding factors</h3><div class="f">Pitch factor: kp = cos(ε/2), ε = chording angle<br>Distribution factor: kd = sin(qβ/2) / (q sin(β/2))<br>Winding factor: kw = kp × kd</div>
+<h3>Rotating field and EMF</h3><div class="f">Synchronous speed: Ns = 120f / P rpm<br>Phase EMF: Eph = 4.44 f Φ T kw</div></section>
+<section id="pretest"></section>
+<section id="procedure"><ol><li>Open Simulation and choose slots, poles and coil pitch.</li><li>Drag the model to rotate it; scroll or use the zoom slider.</li><li>Switch phases on or off to see each distribution.</li><li>Play the animation and watch the N and S poles rotate.</li><li>Note q, β, kp, kd, kw and Ns, then compare full pitch with short pitch.</li><li>Check the winding table slot by slot.</li></ol></section>
+<section id="simulation">
+<div id="stage"></div>
+<div class="ctl">
+<label>Slots<br><select id="S"></select></label><label>Poles<br><select id="P"></select></label><label>Coil pitch<br><select id="y"></select></label>
+<label>Frequency <span id="fv"></span><br><input type="range" id="f" min="10" max="60" value="50"></label>
+<label>Zoom<br><input type="range" id="z" min="7" max="22" step=".5" value="13"></label>
+<button id="play">Pause</button><button id="view">Front view</button>
+</div>
+<div class="ctl">
+<label class="chk a"><input type="checkbox" id="p0" checked>Phase A</label><label class="chk b"><input type="checkbox" id="p1" checked>Phase B</label><label class="chk c"><input type="checkbox" id="p2" checked>Phase C</label>
+<label class="chk"><input type="checkbox" id="core" checked>Core</label><label class="chk"><input type="checkbox" id="poles" checked>Magnetic poles</label>
+</div>
+<p style="font-size:13px;color:var(--mut)">Red arrows are N poles, blue arrows are S poles. Coils glow with their phase current. The animation is slowed so you can follow it.</p>
+<div class="res" id="res"></div>
+<h3>Winding schedule</h3><div class="tw"><table id="tbl"></table></div></section>
+<section id="posttest"></section>
+<section id="references"><ol><li>Fitzgerald, Kingsley and Umans, <i>Electric Machinery</i>, McGraw-Hill.</li><li>I. J. Nagrath and D. P. Kothari, <i>Electric Machines</i>, McGraw-Hill.</li><li>A. K. Sawhney, <i>A Course in Electrical Machine Design</i>, Dhanpat Rai.</li><li>M. G. Say, <i>Performance and Design of AC Machines</i>, CBS.</li><li>P. C. Sen, <i>Principles of Electric Machines and Power Electronics</i>, Wiley.</li><li>IEC 60034, Rotating Electrical Machines.</li></ol></section>
+<section id="feedback"><p>Write your feedback. It is saved only in this browser and is not sent to anyone.</p><textarea id="fb" rows="5" style="width:100%"></textarea><br><button id="save">Save feedback</button> <span id="msg"></span></section>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),tabs=['aim','theory','pretest','procedure','simulation','posttest','references','feedback'];
+$('nav').innerHTML=tabs.map(t=>`<a href="#${t}">${t[0].toUpperCase()+t.slice(1)}</a>`).join('');
+function route(){const h=location.hash.slice(1),c=tabs.includes(h)?h:'aim';tabs.forEach((t,i)=>{$(t).hidden=t!==c;$('nav').children[i].className=t===c?'on':''});if(c==='simulation'&&window.size)size()}
+function quiz(id,Q){$(id).innerHTML=Q.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b><br>${q[1].map((o,j)=>`<label class="chk"><input type="radio" name="${id+i}" value="${j}">${o}</label>`).join('')}</p>`).join('')+'<button>Check answers</button> <b></b>';
+$(id).querySelector('button').onclick=()=>{let n=0;Q.forEach((q,i)=>{const s=$(id).querySelector(`[name=${id+i}]:checked`);if(s&&+s.value===q[2])n++});$(id).querySelector('button+b').textContent=`Score: ${n} / ${Q.length}`}}
+quiz('pretest',[['Which part of an AC machine is stationary?',['Rotor','Stator','Shaft'],1],['Why is the stator core laminated?',['To reduce eddy-current loss','To add weight','To raise frequency'],0],['Three-phase windings are displaced by',['90° electrical','120° electrical','180° electrical'],1]]);
+quiz('posttest',[['For S = 24, P = 4, m = 3, q equals',['1','2','4'],1],['β for S = 24, P = 4 is',['15°','30°','60°'],1],['Short pitching mainly',['Reduces selected harmonics','Increases slot count','Changes supply frequency'],0],['Ns at 50 Hz with 4 poles is',['1000 rpm','1500 rpm','3000 rpm'],1]]);
+try{$('fb').value=localStorage.getItem('fb')||''}catch(e){}
+$('save').onclick=()=>{try{localStorage.setItem('fb',$('fb').value);$('msg').textContent='Saved'}catch(e){$('msg').textContent='Could not save in this browser'}};
+
+const COL=[0xe5484d,0xf5b700,0x2f80ed],NM='ABC',BELT=[[0,1],[2,-1],[1,1],[0,-1],[2,1],[1,-1]];
+const opt=(id,a,v)=>{$(id).innerHTML=a.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('')};
+opt('S',[12,24,36,48],24);opt('P',[2,4,6,8],4);
+let S,P,y,q,coils=[],R,scene,cam,root,coreG,poleG,arrows=[],play=true,ang=0,rx=-.55,ry=.35,last=0;
+try{
+R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));$('stage').appendChild(R.domElement);
+scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(40,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xdfeaff,0x1a2233,.9));
+const d=new THREE.DirectionalLight(0xffffff,.8);d.position.set(5,7,9);scene.add(d);
+root=new THREE.Group();scene.add(root);
+}catch(e){$('stage').innerHTML='<p style="color:#fff;padding:20px">3D view needs WebGL. Open this page in a browser with graphics acceleration on. Calculations and the table still work.</p>'}
+const V=(r,a,z)=>new THREE.Vector3(r*Math.cos(a),r*Math.sin(a),z);
+function ring(ro,ri,depth,a0,a1,mat){const s=new THREE.Shape();s.absarc(0,0,ro,a0,a1,false);s.absarc(0,0,ri,a1,a0,true);const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:false,curveSegments:a1-a0>1?96:6}),mat);m.position.z=-depth/2;return m}
+function build(){
+S=+$('S').value;P=+$('P').value;q=S/(3*P);const tau=S/P;
+if(!Number.isInteger(q)){$('res').innerHTML=`<p>q = ${q.toFixed(2)} is fractional. This lab models integral-slot windings, so choose another slot or pole number.</p>`;$('tbl').innerHTML='';if(root)root.visible=false;coils=[];return}
+const yy=+$('y').value;y=yy>=Math.ceil(tau*2/3)&&yy<=tau?yy:tau;
+opt('y',Array.from({length:tau-Math.ceil(tau*2/3)+1},(_,i)=>tau-i),y);
+const beta=180*P/S,rad=Math.PI/180,eps=180*(1-y/tau),kp=Math.cos(eps*rad/2),kd=Math.sin(q*beta*rad/2)/(q*Math.sin(beta*rad/2));
+const top=[...Array(S)].map((_,k)=>BELT[Math.floor(k/q)%6]),bot=[];
+top.forEach((t,k)=>bot[(k+y)%S]=[t[0],-t[1]]);
+const tag=t=>`<span class="${'abc'[t[0]]}">${NM[t[0]]}${t[1]>0?'+':'−'}</span>`;
+$('tbl').innerHTML='<tr><th>Slot</th><th>Top layer</th><th>Bottom layer</th><th>Top side connects to</th></tr>'+top.map((t,k)=>`<tr><td>${k+1}</td><td>${tag(t)}</td><td>${tag(bot[k])}</td><td>Slot ${(k+y)%S+1} bottom</td></tr>`).join('');
+$('res').innerHTML=[['Slots/pole/phase q',q],['Slot angle β',+beta.toFixed(2)+'°'],['Pole pitch',tau+' slots'],['Pitch factor kp',kp.toFixed(4)],['Distribution kd',kd.toFixed(4)],['Winding factor kw',(kp*kd).toFixed(4)],['Synchronous speed',Math.round(120*$('f').value/P)+' rpm']].map(a=>`<div><span>${a[0]}</span><b>${a[1]}</b></div>`).join('');
+if(!root)return;
+root.visible=true;root.traverse(o=>{if(o.geometry)o.geometry.dispose()});root.clear();coils=[];arrows=[];
+coreG=new THREE.Group();poleG=new THREE.Group();root.add(coreG,poleG);
+const steel=new THREE.MeshStandardMaterial({color:0x8d9aab,metalness:.65,roughness:.4}),step=2*Math.PI/S;
+coreG.add(ring(4.4,3.75,3,0,Math.PI*2,steel));
+for(let k=0;k<S;k++){coreG.add(ring(3.76,2.7,3,(k+.3)*step,(k+.7)*step,steel));
+const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.font='bold 34px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(k+1,32,32);
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));sp.position.copy(V(4.75,k*step,1.5));sp.scale.set(.5,.5,1);coreG.add(sp)}
+top.forEach((t,k)=>{const a=k*step,b=(k+y)*step,m=new THREE.MeshStandardMaterial({color:COL[t[0]],metalness:.35,roughness:.3,emissive:COL[t[0]]}),g=new THREE.Group();
+const path=[V(2.95,a,-1.55),V(2.95,a,1.55)];
+for(let i=1;i<8;i++){const u=i/8;path.push(V(2.95+.55*u,a+(b-a)*u,1.6+Math.sin(Math.PI*u)*.9))}
+path.push(V(3.5,b,1.55),V(3.5,b,-1.55));
+for(let i=1;i<8;i++){const u=i/8;path.push(V(3.5-.55*u,b+(a-b)*u,-1.6-Math.sin(Math.PI*u)*.9))}
+g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path,true,'catmullrom',.2),160,.095,8,true),m));
+root.add(g);coils.push({g,m,ph:t[0]})});
+for(let i=0;i<P;i++){const col=i%2?0x3b9dff:0xff4d4d,h=new THREE.ArrowHelper(V(1,0,0),V(.4,0,0),1.9,col,.6,.45);poleG.add(h);
+const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle=i%2?'#3b9dff':'#ff4d4d';g.font='bold 52px sans-serif';g.textAlign='center';g.fillText(i%2?'S':'N',32,50);
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.set(.8,.8,1);poleG.add(sp);arrows.push({h,sp,i})}
+}
+function size(){if(!R)return;const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w)return;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min((t-last)/1000,.05)||0;last=t;if(!R||$('simulation').hidden)return;
+if(play)ang+=dt*$('f').value/50*1.4;
+coils.forEach(c=>{c.g.visible=$('p'+c.ph).checked;c.m.emissiveIntensity=Math.abs(Math.cos(ang-c.ph*2*Math.PI/3))*.65});
+if(coils.length){coreG.visible=$('core').checked;poleG.visible=$('poles').checked;
+const slot=(q-1)/2+y/2+ang/Math.PI*S/P;
+arrows.forEach(o=>{const a=(slot+o.i*S/P)*2*Math.PI/S,d=V(1,a,0);if(o.i%2){o.h.position.copy(V(2.4,a,0));o.h.setDirection(d.clone().negate())}else{o.h.position.copy(V(.4,a,0));o.h.setDirection(d)}o.sp.position.copy(V(1.6,a,.5))})}
+root.rotation.set(rx,ry,0);const asp=cam.aspect;cam.position.z=+$('z').value*Math.max(1,1.1/asp);R.render(scene,cam)}
+let drag=null;const st=$('stage');
+st.onpointerdown=e=>{drag=[e.clientX,e.clientY];st.setPointerCapture(e.pointerId)};
+st.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.008;rx+=(e.clientY-drag[1])*.008;drag=[e.clientX,e.clientY]};
+st.onpointerup=st.onpointercancel=()=>drag=null;
+st.addEventListener('wheel',e=>{e.preventDefault();$('z').value=+$('z').value+Math.sign(e.deltaY)*.5},{passive:false});
+['S','P','y'].forEach(i=>$(i).onchange=build);
+$('f').oninput=()=>{$('fv').textContent=$('f').value+' Hz';build()};$('fv').textContent='50 Hz';
+$('play').onclick=()=>{play=!play;$('play').textContent=play?'Pause':'Play'};
+$('view').onclick=()=>{rx=ry=0};
+build();addEventListener('hashchange',route);addEventListener('resize',size);route();size();requestAnimationFrame(frame);
+</script></body></html>
